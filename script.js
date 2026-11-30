@@ -44,7 +44,7 @@ const createPixelChameleon = () => {
   const chameleon = document.createElement("button");
   chameleon.type = "button";
   chameleon.className = "pixel-chameleon";
-  chameleon.setAttribute("aria-label", "Show the chameleon's quote");
+  chameleon.setAttribute("aria-label", "Chameleon's quote");
   chameleon.setAttribute("aria-expanded", "false");
   chameleon.setAttribute("aria-controls", "chameleon-quote");
 
@@ -121,7 +121,13 @@ const createPixelChameleon = () => {
     bubbleTimeout = setTimeout(hideBubble, BUBBLE_MS);
   };
 
-  chameleon.addEventListener("click", showBubble);
+  chameleon.addEventListener("click", () => {
+    if (bubbleEl.hidden) {
+      showBubble();
+    } else {
+      hideBubble();
+    }
+  });
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       hideBubble();
