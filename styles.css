@@ -101,8 +101,8 @@ main {
 
 .profile-image {
   width: 190px;
-  aspect-ratio: 1;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   display: block;
 }
 
